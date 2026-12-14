@@ -4,6 +4,12 @@
 
 *Read this in [English](README.md).*
 
+**Autoría:** Luis Izquierdo-Mesa, Carolina Echavarría-Caballero,
+Fernando Sánchez Iglesias, Jose Luis Perez-Benedito, María Jesús García-García
+
+Software de investigación desarrollado en la Universidad Politécnica de Madrid
+(UPM).
+
 MadNO2 es una plataforma web serverless para explorar, analizar y visualizar la
 contaminación por dióxido de nitrógeno (NO₂) en Madrid. Cubre 24 años de datos
 horarios (2001–2024) sobre una malla hexagonal y funciona íntegramente en el
@@ -12,6 +18,21 @@ navegador: no hay backend, ni API, ni servidor de base de datos.
 El visor consulta directamente ficheros Parquet particionados mediante
 peticiones HTTP de rango usando DuckDB-WASM, y dibuja los resultados con
 deck.gl y D3.
+
+## Aportación científico-técnica
+
+- **Un conjunto de datos horario de NO₂ para Madrid.** Veinticuatro años de
+  mediciones de las estaciones interpolados mediante kriging ordinario sobre
+  una malla hexagonal H3: unos 325 millones de registros, publicados bajo
+  CC BY 4.0.
+- **Una arquitectura serverless para grandes datos espaciotemporales.** Las
+  consultas analíticas se ejecutan en el navegador directamente sobre ficheros
+  Parquet estáticos, de modo que la plataforma se despliega como ficheros
+  estáticos en un servidor web, sin base de datos que mantener.
+- **Un pipeline de procesado y un benchmark abiertos.** La cadena completa
+  desde los datos abiertos del Ayuntamiento hasta el conjunto publicado, y una
+  comparación de rendimiento entre PostgreSQL y Parquet + DuckDB para este tipo
+  de consultas.
 
 ## Datos
 
@@ -88,7 +109,8 @@ madno2/
 
 El pipeline de procesado está en `scripts/`, numerado por orden de ejecución:
 parsea los archivos anuales, interpola cada hora sobre la malla H3 y escribe el
-conjunto Parquet particionado.
+conjunto Parquet particionado. Los scripts `10` a `14` contienen el benchmark
+entre PostgreSQL y Parquet + DuckDB, junto con sus resultados.
 
 ## Internacionalización
 
@@ -97,10 +119,32 @@ más largos en `src/i18n/helpContent.js`. El inglés es el idioma por defecto y
 el de respaldo para cualquier clave que falte. Para añadir un idioma, añade su
 entrada en ambos ficheros e incluye su código en `SUPPORTED_LANGUAGES`.
 
-## Cita
+## Cómo citar
 
-Si utilizas este software o el conjunto de datos, cita el registro de Zenodo y
-reconoce al Ayuntamiento de Madrid como fuente de las mediciones originales.
+Si utilizas este software, cítalo así:
+
+> Izquierdo-Mesa, L., Echavarría-Caballero, C., Sánchez Iglesias, F.,
+> Perez-Benedito, J. L. y García-García, M. J. (2026). *MadNO2: A serverless
+> web platform for exploring, analysing and visualising NO₂ pollution in
+> Madrid (2001–2024)* [Software]. Universidad Politécnica de Madrid.
+> https://github.com/elgeografo/madno2
+
+```bibtex
+@software{izquierdomesa2026madno2,
+  author       = {Izquierdo-Mesa, Luis and Echavarría-Caballero, Carolina and
+                  Sánchez Iglesias, Fernando and Perez-Benedito, Jose Luis and
+                  García-García, María Jesús},
+  title        = {{MadNO2}: A serverless web platform for exploring, analysing
+                  and visualising {NO$_2$} pollution in {Madrid} (2001--2024)},
+  year         = {2026},
+  organization = {Universidad Politécnica de Madrid},
+  url          = {https://github.com/elgeografo/madno2}
+}
+```
+
+Si utilizas el conjunto de datos derivado, cita además su registro de Zenodo.
+En todos los casos, reconoce al Ayuntamiento de Madrid como fuente de las
+mediciones originales.
 
 ## Licencia
 
